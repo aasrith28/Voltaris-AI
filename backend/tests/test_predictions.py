@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.ml.model_loader import load_model, is_model_ready
+from app.ml.model_loader import load_model
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -63,6 +63,7 @@ def test_valid_prediction():
     assert "class_scores" in body
     assert "phase_status" in body
     assert body["model_version"]
+    assert body["features_used"] == [55.5, -1.2, -54.3, 0.4, -0.2, -0.2]
 
 
 def test_missing_feature():

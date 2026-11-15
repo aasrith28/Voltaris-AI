@@ -110,6 +110,12 @@ npm run dev
 
 Open http://localhost:5173 — Vite proxies `/api` to the backend.
 
+## Project documentation
+
+- [docs/PROJECT_AUDIT.md](docs/PROJECT_AUDIT.md) — full repository audit and risk assessment
+- [docs/architecture.md](docs/architecture.md) — official system architecture and component map
+- [docs/api_documentation.md](docs/api_documentation.md) — backend API contract and integration guide
+
 ## Tests
 
 ```powershell

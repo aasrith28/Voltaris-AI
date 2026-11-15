@@ -52,6 +52,14 @@ export function AppLayout() {
               Overview
             </NavLink>
             <NavLink to="/lab">Fault Lab</NavLink>
+            <NavLink to="/digital-twin">Digital Twin</NavLink>
+            <NavLink to="/digital-twin/builder">Network Builder</NavLink>
+            <NavLink to="/digital-twin/load-flow">Load Flow</NavLink>
+            <NavLink to="/digital-twin/short-circuit">Short Circuit</NavLink>
+            <NavLink to="/digital-twin/voltage-profile">Voltage Profile</NavLink>
+            <NavLink to="/digital-twin/branch-analysis">Branch Utilisation</NavLink>
+            <NavLink to="/digital-twin/scenarios">Scenarios</NavLink>
+            <NavLink to="/digital-twin/contingency">Contingency / N-1</NavLink>
             <NavLink to="/insights">Model Insights</NavLink>
             <NavLink to="/methodology">Methodology</NavLink>
             <span

@@ -1,3 +1,11 @@
+from app.models.digital_twin import (
+    DigitalTwinNetwork,
+    ContingencySimulation,
+    DigitalTwinScenario,
+    ScenarioExecution,
+    LoadFlowSimulation,
+    ShortCircuitSimulation,
+)
 from app.models.user import (
     Analysis,
     EmailVerificationToken,
@@ -14,4 +22,10 @@ __all__ = [
     "PasswordResetToken",
     "RecoveryCode",
     "Analysis",
+    "DigitalTwinNetwork",
+    "LoadFlowSimulation",
+    "ShortCircuitSimulation",
+    "ContingencySimulation",
+    "DigitalTwinScenario",
+    "ScenarioExecution",
 ]

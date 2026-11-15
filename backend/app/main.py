@@ -13,6 +13,7 @@ from app.api.router import api_router
 from app.config import get_settings
 from app.database import Base, engine
 from app.ml.model_loader import load_model
+from app.models import DigitalTwinNetwork
 
 logging.basicConfig(
     level=logging.INFO,
