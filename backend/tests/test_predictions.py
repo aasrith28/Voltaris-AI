@@ -1,9 +1,13 @@
 """Prediction endpoint and model contract tests."""
 
+from types import SimpleNamespace
+
 import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.ml import predictor
+from app.ml.feature_validation import FaultFeatures
 from app.ml.model_loader import load_model
 
 
@@ -83,3 +87,38 @@ def test_out_of_range_current():
     r = client.post("/api/v1/predictions", json=payload)
     # Pydantic validation on FaultFeatures inside route may return 422
     assert r.status_code in (422, 400)
+
+
+@pytest.mark.parametrize(
+    ("fault_type", "phase_status"),
+    [
+        ("AG", {"A": True, "B": False, "C": False, "ground": True}),
+        ("ABG", {"A": True, "B": True, "C": False, "ground": True}),
+        ("ABC", {"A": True, "B": True, "C": True, "ground": False}),
+        ("ABCG", {"A": True, "B": True, "C": True, "ground": True}),
+        ("BC", {"A": False, "B": True, "C": True, "ground": False}),
+        ("No Fault", {"A": False, "B": False, "C": False, "ground": False}),
+    ],
+)
+def test_prediction_phase_status_mapping(monkeypatch, fault_type, phase_status):
+    class FixedModel:
+        classes_ = [fault_type]
+
+        def predict(self, _features):
+            return [fault_type]
+
+        def predict_proba(self, _features):
+            return [[1.0]]
+
+    monkeypatch.setattr(predictor, "is_model_ready", lambda: True)
+    monkeypatch.setattr(predictor, "get_model", lambda: FixedModel())
+    monkeypatch.setattr(
+        predictor,
+        "get_settings",
+        lambda: SimpleNamespace(model_version="test-model"),
+    )
+
+    result = predictor.predict(FaultFeatures(Ia=1, Ib=2, Ic=3, Va=0.1, Vb=0.2, Vc=0.3))
+
+    assert result["fault_type"] == fault_type
+    assert result["phase_status"] == phase_status
